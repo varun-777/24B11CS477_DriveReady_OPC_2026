@@ -1,0 +1,269 @@
+2026-12-02 19:53:42,312 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 19:53:42,332 supervisor -> sales (Customer is requesting to place an order for cupcakes, which is a sales inquiry.)
+2026-12-02 19:53:43,069 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 19:53:43,845 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 19:53:44,460 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 19:53:45,146 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 19:53:45,157 sales: order={'name': 'varun', 'item': 'cupcake', 'qty': 2, 'date': 'dec 6', 'eggless': True, 'total': 160}
+2026-12-02 19:53:46,028 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 19:53:46,031 supervisor -> operations (A complete order exists (has_order true) and hasn't been processed yet.)
+2026-12-02 19:53:49,035 owner_approval: approved=True
+2026-12-02 19:53:49,037 operations: saved and invoiced Rs 160
+2026-12-02 19:53:49,038 supervisor -> FINISH (order handled)
+2026-12-02 19:54:15,072 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 19:54:15,096 supervisor -> sales (Customer asks a price question, route to sales.)
+2026-12-02 19:54:15,665 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 19:54:15,903 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 19:54:17,628 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-12-02 19:55:06,759 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 19:55:06,761 supervisor -> sales (User asks about price, a sales inquiry.)
+2026-12-02 19:55:07,748 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 19:55:08,706 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 19:55:09,778 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-12-02 19:55:09,782 error
+Traceback (most recent call last):
+  File "C:\Users\varun\OneDrive\Documents\Desktop\Agenticai\DAY8\app.py", line 16, in <module>
+    result = graph.invoke({"message": msg, "done": []}, config)
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langgraph\pregel\main.py", line 4029, in invoke
+    for chunk in self.stream(
+                 ~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<11 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ):
+    ^
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langgraph\pregel\main.py", line 3086, in stream
+    for _ in runner.tick(
+             ~~~~~~~~~~~^
+        [t for t in loop.tasks.values() if not t.writes],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        schedule_task=loop.accept_push,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langgraph\pregel\_runner.py", line 210, in tick
+    run_with_retry(
+    ~~~~~~~~~~~~~~^
+        t,
+        ^^
+    ...<10 lines>...
+        },
+        ^^
+    )
+    ^
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langgraph\pregel\_retry.py", line 637, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langgraph\_internal\_runnable.py", line 794, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langgraph\_internal\_runnable.py", line 479, in invoke
+    ret = self.func(*args, **kwargs)
+  File "C:\Users\varun\OneDrive\Documents\Desktop\Agenticai\DAY8\agents.py", line 32, in sales
+    check = checker.invoke(state["message"])
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langchain_core\runnables\base.py", line 3479, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langchain_core\runnables\base.py", line 6007, in invoke
+    return self.bound.invoke(
+           ~~~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+        self._merge_configs(config),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **{**self.kwargs, **kwargs},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 540, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 1941, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 1748, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 2090, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langchain_groq\chat_models.py", line 699, in _generate
+    _handle_groq_invalid_request(e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langchain_groq\chat_models.py", line 134, in _handle_groq_invalid_request
+    raise e
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langchain_groq\chat_models.py", line 697, in _generate
+    response = self.client.create(messages=message_dicts, **params)
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\groq\resources\chat\completions.py", line 466, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/openai/v1/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<45 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1284, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1071, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.BadRequestError: Error code: 400 - {'error': {'message': 'Tool choice is required, but model did not call a tool', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': 'I’m happy to help with that! Could you let me know which cupcake you’re interested in (e.g., flavor or size) and how many you’d like? Once I have those details, I can give you the exact cost.'}}
+During task with name 'sales' and id 'd226b863-ddad-1e2f-7e89-d86f90ca776f'
+2026-12-02 19:55:33,216 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 19:55:33,221 supervisor -> sales (Customer asking price question, route to sales.)
+2026-12-02 19:55:33,762 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 19:55:35,831 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 19:55:36,553 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-12-02 19:55:36,556 error
+Traceback (most recent call last):
+  File "C:\Users\varun\OneDrive\Documents\Desktop\Agenticai\DAY8\app.py", line 16, in <module>
+    result = graph.invoke({"message": msg, "done": []}, config)
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langgraph\pregel\main.py", line 4029, in invoke
+    for chunk in self.stream(
+                 ~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<11 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ):
+    ^
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langgraph\pregel\main.py", line 3086, in stream
+    for _ in runner.tick(
+             ~~~~~~~~~~~^
+        [t for t in loop.tasks.values() if not t.writes],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        schedule_task=loop.accept_push,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langgraph\pregel\_runner.py", line 210, in tick
+    run_with_retry(
+    ~~~~~~~~~~~~~~^
+        t,
+        ^^
+    ...<10 lines>...
+        },
+        ^^
+    )
+    ^
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langgraph\pregel\_retry.py", line 637, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langgraph\_internal\_runnable.py", line 794, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langgraph\_internal\_runnable.py", line 479, in invoke
+    ret = self.func(*args, **kwargs)
+  File "C:\Users\varun\OneDrive\Documents\Desktop\Agenticai\DAY8\agents.py", line 32, in sales
+    check = checker.invoke(state["message"])
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langchain_core\runnables\base.py", line 3479, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langchain_core\runnables\base.py", line 6007, in invoke
+    return self.bound.invoke(
+           ~~~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+        self._merge_configs(config),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **{**self.kwargs, **kwargs},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 540, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 1941, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 1748, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langchain_core\language_models\chat_models.py", line 2090, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langchain_groq\chat_models.py", line 699, in _generate
+    _handle_groq_invalid_request(e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langchain_groq\chat_models.py", line 134, in _handle_groq_invalid_request
+    raise e
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\langchain_groq\chat_models.py", line 697, in _generate
+    response = self.client.create(messages=message_dicts, **params)
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\groq\resources\chat\completions.py", line 466, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/openai/v1/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<45 lines>...
+        stream_cls=Stream[ChatCompletionChunk],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1284, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\varun\AppData\Roaming\Python\Python313\site-packages\groq\_base_client.py", line 1071, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.BadRequestError: Error code: 400 - {'error': {'message': 'Tool choice is required, but model did not call a tool', 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': 'I’m happy to calculate that for you! Could you let me know the price you charge for a single cupcake? Once I have that, I can tell you the total cost for 2 cupcakes.'}}
+During task with name 'sales' and id '15ee565e-301c-9126-51ba-bc292a1a83d2'
+2026-12-02 19:56:20,239 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 19:56:20,242 supervisor -> sales (Customer asks about opening hours, a sales inquiry.)
+2026-12-02 19:56:23,103 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 19:56:23,945 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 19:56:25,015 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+2026-12-02 20:06:17,585 supervisor -> sales (customer request)
+2026-12-02 20:06:18,576 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 20:06:19,228 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 20:06:19,234 supervisor -> FINISH (customer query answered)
+2026-12-02 20:06:50,485 supervisor -> sales (customer request)
+2026-12-02 20:06:51,569 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 20:06:51,573 supervisor -> FINISH (customer query answered)
+2026-12-02 20:06:57,231 supervisor -> sales (customer request)
+2026-12-02 20:06:58,147 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 20:06:58,369 supervisor -> FINISH (customer query answered)
+2026-12-02 20:07:11,051 supervisor -> sales (customer request)
+2026-12-02 20:07:12,134 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 20:07:12,136 supervisor -> FINISH (customer query answered)
+2026-12-02 20:10:02,403 supervisor -> sales (customer request)
+2026-12-02 20:10:03,146 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 20:10:03,925 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 20:10:03,929 supervisor -> FINISH (customer query answered)
+2026-12-02 20:10:25,233 supervisor -> sales (customer request)
+2026-12-02 20:10:25,883 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 20:10:25,889 supervisor -> FINISH (customer query answered)
+2026-12-02 20:10:47,589 supervisor -> sales (customer request)
+2026-12-02 20:10:48,399 HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 20:10:48,436 supervisor -> FINISH (customer query answered)
